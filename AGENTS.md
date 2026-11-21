@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All restaurant content (texts, prices, contact, colors, images paths) lives in `src/config.ts`; components only read it — so a new restaurant = new config + `public/images/`.
+- Order/price/opening-hours logic is pure TS in `src/lib/order.ts` with tests in `order.test.ts` — keeps WhatsApp totals verifiable.
+- The hero 3D (`Hero3D.tsx`) is lazy-loaded client-side only after a capability check, with the hero photo as fallback — it must never delay call/WhatsApp/menu.
