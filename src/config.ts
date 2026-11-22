@@ -11,7 +11,8 @@ export type MenuItem = {
   name: string;
   description: string;
   price: number; // en TL
-  photo: string;
+  /** Optionnel : sans photo, une image de repli élégante s'affiche */
+  photo?: string;
   tag?: string; // petit badge (ex. "Şefin önerisi")
 };
 
@@ -40,22 +41,27 @@ export const config = {
 
   // ── SEO ───────────────────────────────────────────────────────────────────
   seo: {
-    title: "Atakum Pilavhanı — Samsun'un Tereyağlı Pilavı",
+    // Mots-clés visés (données Semrush, Turquie) : « atakum pilavhanı », « atakum pilavcı », « pilavhane samsun », « pilav üstü tavuk »
+    title: "Atakum Pilavhanı | Pilavcı & Pilav Üstü Tavuk — Atakum, Samsun",
     description:
-      "Atakum, Samsun'da pilav üstü tavuk, nohutlu pilav ve etli pilav. Menüyü inceleyin, WhatsApp'tan sipariş verin veya hemen arayın.",
+      "Atakum Pilavhanı: Atakum, Samsun'da tereyağlı pilav, pilav üstü tavuk, nohutlu ve etli pilav. Menü ve fiyatlar, çalışma saatleri, yol tarifi ve WhatsApp'tan hızlı sipariş.",
+    cuisine: ["Türk mutfağı", "Pilav", "Ev yemekleri"],
+    priceRange: "₺",
   },
 
-  // ── Couleurs (oklch) ──────────────────────────────────────────────────────
-  theme: {
-    background: "oklch(0.17 0.008 60)", // noir charbon
-    foreground: "oklch(0.95 0.02 85)", // crème
-    primary: "oklch(0.78 0.14 75)", // doré / ambre
-    accent: "oklch(0.62 0.13 50)", // cuivre
-    card: "oklch(0.21 0.01 60)",
+  // ── Couleurs ── changer ces valeurs suffit pour adapter le thème ──────────
+  colors: {
+    primary: "#C9A227", // or principal (boutons, accents)
+    accent: "#E8C766", // or clair (fin du dégradé doré)
+    background: "#FFFDF7", // fond principal blanc crème
+    backgroundAlt: "#FAF6EA", // sections alternées ivoire
+    foreground: "#1F1A12", // texte principal anthracite
+    muted: "#7A6248", // texte secondaire brun doux
+    card: "#FFFFFF", // fond des cartes
   },
   hero3d: {
-    grainColor: "#f6ead0",
-    glowColor: "#e7a84b",
+    grainColor: "#F2D88E", // grains de riz dorés
+    glowColor: "#C9A227", // reflet doré
   },
 
   // ── Contact ───────────────────────────────────────────────────────────────
@@ -132,93 +138,82 @@ export const config = {
     { src: "/images/sutlac.webp", alt: "Fırın sütlaç" },
   ],
 
-  heroImage: "/images/hero.webp",
+  heroImage: "/images/hero-light.webp",
 
-  // ── Menu ── Plats et prix d'exemple : À REMPLACER ─────────────────────────
+  // ── Menu ── örnek / À REMPLACER : plats, descriptions et prix d'exemple pour la démo ──
+  // Sans « photo », une image de repli élégante s'affiche automatiquement.
   menu: [
     {
       id: "pilavlar",
       name: "Pilavlar",
       items: [
-        {
-          id: "tavuklu-pilav",
-          name: "Pilav Üstü Tavuk",
-          description: "Tereyağlı pirinç pilavı üzerine bol didiklenmiş haşlanmış tavuk, karabiber.",
-          price: 180, // À REMPLACER
-          photo: "/images/tavuklu.webp",
-          tag: "En çok sevilen",
-        },
-        {
-          id: "nohutlu-pilav",
-          name: "Nohutlu Pilav",
-          description: "Ev usulü haşlanmış nohut ile tane tane pilav. Sade ve doyurucu.",
-          price: 140, // À REMPLACER
-          photo: "/images/nohutlu.webp",
-        },
-        {
-          id: "etli-pilav",
-          name: "Etli Pilav",
-          description: "Saatlerce pişmiş yumuşak dana kuşbaşı, tereyağı ve pilav.",
-          price: 260, // À REMPLACER
-          photo: "/images/etli.webp",
-          tag: "Şefin önerisi",
-        },
-        {
-          id: "tavuk-nohut-pilav",
-          name: "Tavuklu Nohutlu Pilav",
-          description: "İkisi bir arada: bol tavuk, bol nohut, tereyağlı pilav.",
-          price: 200, // À REMPLACER
-          photo: "/images/hero.webp",
-        },
+        { id: "sade-pilav", name: "Sade Pilav", description: "Tereyağında kavrulmuş, tane tane pirinç pilavı.", price: 90, photo: "/images/kazan.webp" },
+        { id: "nohutlu-pilav", name: "Nohutlu Pilav", description: "Ev usulü haşlanmış nohut ile tereyağlı pilav.", price: 120, photo: "/images/nohutlu.webp" },
+        { id: "etli-pilav", name: "Etli Pilav", description: "Saatlerce pişmiş yumuşak dana kuşbaşı ve pilav.", price: 200, photo: "/images/etli.webp", tag: "Şefin önerisi" },
       ],
     },
     {
-      id: "tencere",
-      name: "Tencere Yemekleri",
+      id: "pilav-ustu",
+      name: "Pilav Üstü",
       items: [
-        {
-          id: "kuru-fasulye-pilav",
-          name: "Kuru Fasulye & Pilav",
-          description: "Domates soslu etli kuru fasulye, yanında tereyağlı pilav.",
-          price: 220, // À REMPLACER
-          photo: "/images/fasulye.webp",
-        },
+        { id: "pilav-ustu-tavuk", name: "Pilav Üstü Tavuk", description: "Bol didiklenmiş haşlanmış tavuk, karabiber.", price: 170, photo: "/images/tavuklu.webp", tag: "En çok sevilen" },
+        { id: "pilav-ustu-doner", name: "Pilav Üstü Döner", description: "İnce kesilmiş et döner, tereyağlı pilav yatağında.", price: 190, photo: "/images/doner.webp" },
+        { id: "pilav-ustu-nohut-tavuk", name: "Pilav Üstü Nohut Tavuk", description: "İkisi bir arada: bol tavuk, bol nohut.", price: 180, photo: "/images/hero.webp" },
+        { id: "karisik-tabak", name: "Karışık Tabak", description: "Tavuk, döner, nohut ve pilav — doyurucu tabak.", price: 230 },
       ],
     },
     {
-      id: "icecekler",
-      name: "İçecekler",
+      id: "corbalar",
+      name: "Çorbalar",
       items: [
-        {
-          id: "ayran",
-          name: "Köpüklü Ayran",
-          description: "Bakır bardakta soğuk, köpüklü ayran.",
-          price: 35, // À REMPLACER
-          photo: "/images/ayran.webp",
-        },
-        {
-          id: "tursu-suyu",
-          name: "Turşu & Turşu Suyu",
-          description: "Ev yapımı karışık turşu, acılı ya da acısız.",
-          price: 40, // À REMPLACER
-          photo: "/images/ayran.webp",
-        },
+        { id: "mercimek", name: "Mercimek Çorbası", description: "Kırmızı mercimek, tereyağlı pul biber, limon.", price: 70, photo: "/images/mercimek.webp" },
+        { id: "ezogelin", name: "Ezogelin Çorbası", description: "Bulgur, mercimek ve nane ile geleneksel tarif.", price: 75 },
+      ],
+    },
+    {
+      id: "yan-urunler",
+      name: "Yan Ürünler",
+      items: [
+        { id: "cacik", name: "Cacık", description: "Süzme yoğurt, salatalık, nane ve zeytinyağı.", price: 50 },
+        { id: "kozlenmis-biber", name: "Közlenmiş Biber", description: "Odun ateşinde közlenmiş sivri biber.", price: 45 },
+        { id: "tursu", name: "Turşu", description: "Ev yapımı karışık turşu.", price: 35 },
+        { id: "mevsim-salata", name: "Mevsim Salata", description: "Taze yeşillik, domates, salatalık, nar ekşisi.", price: 70 },
       ],
     },
     {
       id: "tatlilar",
       name: "Tatlılar",
       items: [
-        {
-          id: "sutlac",
-          name: "Fırın Sütlaç",
-          description: "Toprak kapta, üstü kızarmış fırın sütlaç ve tarçın.",
-          price: 90, // À REMPLACER
-          photo: "/images/sutlac.webp",
-        },
+        { id: "sutlac", name: "Sütlaç", description: "Toprak kapta fırın sütlaç ve tarçın.", price: 90, photo: "/images/sutlac.webp" },
+        { id: "kazandibi", name: "Kazandibi", description: "Karamelize tabanlı, ipeksi sütlü tatlı.", price: 95 },
+        { id: "kunefe", name: "Künefe", description: "Sıcak servis, uzayan peynir ve Antep fıstığı.", price: 140, photo: "/images/kunefe.webp", tag: "Sıcak" },
+      ],
+    },
+    {
+      id: "icecekler",
+      name: "İçecekler",
+      items: [
+        { id: "ayran", name: "Ayran", description: "Bakır bardakta soğuk, köpüklü ayran.", price: 30, photo: "/images/ayran.webp" },
+        { id: "salgam", name: "Şalgam", description: "Acılı ya da acısız, buz gibi.", price: 35 },
+        { id: "kola", name: "Kola", description: "33 cl kutu.", price: 55 },
+        { id: "limonata", name: "Limonata", description: "Ev yapımı, taze sıkma limonata.", price: 60 },
+        { id: "su", name: "Su", description: "50 cl.", price: 15 },
+        { id: "cay", name: "Çay", description: "İnce belli bardakta demli çay.", price: 20 },
+        { id: "turk-kahvesi", name: "Türk Kahvesi", description: "Lokum eşliğinde, közde pişmiş.", price: 55 },
       ],
     },
   ] satisfies MenuCategory[],
+
+  // ── Street View (Google Maps Embed API, clé : variable VITE_GOOGLE_MAPS_EMBED_KEY) ──
+  streetView: {
+    panoId: "cRd9SzJ0jH0u7xqz_a5g0g",
+    heading: 184.85,
+    pitch: 9.73,
+    fov: 90,
+    lat: 41.3379282,
+    lng: 36.2678033,
+    shareUrl: "https://maps.app.goo.gl/Nxqon1RVWP7rxpD69", // lien de secours si la clé est absente
+  },
 
   // ── Textes de l'interface (turc) ──────────────────────────────────────────
   ui: {
@@ -244,6 +239,11 @@ export const config = {
     reviewsTitle: "Misafirlerimiz ne diyor?",
     reviewsOn: "Google değerlendirmesi",
     visitTitle: "Bizi ziyaret edin",
+    streetViewEyebrow: "Konum",
+    streetViewTitle: "Sokak Görünümü",
+    streetViewSubtitle: "Gelmeden önce kapımızı görün: çevirin, yakınlaştırın, sokakta gezinin.",
+    streetViewOpen: "Sokak Görünümünü Aç",
+    streetViewFrameTitle: "Atakum Pilavhanı sokak görünümü (Google Street View)",
     hoursTitle: "Çalışma saatleri",
     openNow: "Şu an açık",
     closedNow: "Şu an kapalı",

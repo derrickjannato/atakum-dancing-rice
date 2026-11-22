@@ -17,7 +17,7 @@ export function Reviews() {
   const { rating, count, items } = config.reviews;
   const reduce = useReducedMotion();
   return (
-    <section id="yorumlar" className="relative overflow-hidden border-y border-border bg-card/40 py-24 md:py-32">
+    <section id="yorumlar" className="relative overflow-hidden border-y border-border bg-surface py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-5 md:px-10">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>

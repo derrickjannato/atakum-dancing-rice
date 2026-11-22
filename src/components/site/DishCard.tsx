@@ -51,23 +51,30 @@ export function DishCard({ item, index }: { item: MenuItem; index: number }) {
         onPointerLeave={reset}
         onPointerCancel={reset}
         style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
-        className="group relative overflow-hidden rounded-3xl bg-card shadow-card"
+        className="group relative overflow-hidden rounded-3xl border border-border bg-card shadow-card"
       >
         <div className="relative aspect-[4/3] overflow-hidden">
-          <img
-            src={item.photo}
-            alt={item.name}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-premium)] group-hover:scale-110"
-          />
-          <div className="bg-fade-up absolute inset-x-0 bottom-0 h-1/2" />
+          {item.photo ? (
+            <img
+              src={item.photo}
+              alt={item.name}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-premium)] group-hover:scale-110"
+            />
+          ) : (
+            <div className="bg-dish-fallback flex h-full w-full items-center justify-center transition-transform duration-[1.2s] ease-[var(--ease-premium)] group-hover:scale-110" role="img" aria-label={item.name}>
+              <span className="grid h-24 w-24 place-items-center rounded-full border border-primary/50 bg-card/70 shadow-glow backdrop-blur-sm">
+                <span className="font-display text-5xl font-semibold italic text-gold">{item.name.charAt(0)}</span>
+              </span>
+            </div>
+          )}
           {item.tag && (
-            <span className="absolute left-4 top-4 rounded-full bg-background/70 px-3 py-1 text-xs font-semibold text-primary backdrop-blur-md">
+            <span className="absolute left-4 top-4 rounded-full bg-card/90 px-3 py-1 text-xs font-semibold text-gold-deep shadow-card backdrop-blur-md">
               {item.tag}
             </span>
           )}
-          <span className="absolute bottom-3 right-4 font-display text-2xl font-semibold text-gold" style={{ transform: "translateZ(40px)" }}>
+          <span className="absolute bottom-3 right-3 rounded-full border border-primary/40 bg-card/90 px-4 py-1 font-display text-xl font-semibold text-gold-deep shadow-card backdrop-blur-md" style={{ transform: "translateZ(40px)" }}>
             {formatPrice(item.price, config.currency)}
           </span>
         </div>
@@ -112,7 +119,7 @@ export function DishCard({ item, index }: { item: MenuItem; index: number }) {
               onClick={onAdd}
               whileTap={{ scale: 0.92 }}
               whileHover={{ y: -2 }}
-              className="relative ml-auto flex h-12 min-w-[7.5rem] items-center justify-center gap-2 overflow-hidden rounded-full bg-gold px-5 font-semibold text-primary-foreground shadow-glow"
+              className="relative ml-auto flex h-12 min-w-[7.5rem] items-center justify-center gap-2 overflow-hidden rounded-full bg-gold px-5 font-semibold text-primary-foreground shadow-glow btn-shine"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {justAdded ? (

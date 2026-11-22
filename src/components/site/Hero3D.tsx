@@ -1,4 +1,5 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Environment, Lightformer } from "@react-three/drei";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { config } from "@/config";
@@ -75,7 +76,7 @@ function Grains({ count, scrollRef, pointerRef }: { count: number; scrollRef: Re
     <group ref={group}>
       <instancedMesh ref={mesh} args={[undefined, undefined, count]}>
         <sphereGeometry args={[0.055, 10, 8]} />
-        <meshStandardMaterial color={config.hero3d.grainColor} roughness={0.35} metalness={0.05} emissive={config.hero3d.glowColor} emissiveIntensity={0.08} />
+        <meshStandardMaterial color={config.hero3d.grainColor} roughness={0.4} metalness={0.25} emissive={config.hero3d.glowColor} emissiveIntensity={0.12} />
       </instancedMesh>
     </group>
   );
@@ -84,7 +85,7 @@ function Grains({ count, scrollRef, pointerRef }: { count: number; scrollRef: Re
 export default function Hero3D() {
   const scrollRef = useRef(0);
   const pointerRef = useRef({ x: 0, y: 0 });
-  const count = useMemo(() => (window.innerWidth < 768 ? 140 : 260), []);
+  const count = useMemo(() => (window.innerWidth < 768 ? 90 : 180), []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -109,9 +110,15 @@ export default function Hero3D() {
       gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
       style={{ pointerEvents: "none" }}
     >
-      <ambientLight intensity={0.55} />
-      <directionalLight position={[4, 5, 3]} intensity={2.2} color={config.hero3d.glowColor} />
-      <directionalLight position={[-4, -2, 2]} intensity={0.6} />
+      {/* Bright, warm daylight for the light theme; local Lightformers give the gold its reflections */}
+      <ambientLight intensity={0.9} />
+      <directionalLight position={[4, 5, 3]} intensity={1.8} color="#fff4dc" />
+      <directionalLight position={[-4, -2, 2]} intensity={0.7} color={config.hero3d.glowColor} />
+      <Environment resolution={64}>
+        <Lightformer intensity={2} position={[0, 5, 0]} scale={[10, 10, 1]} />
+        <Lightformer intensity={1.2} color={config.hero3d.glowColor} position={[-5, 1, -1]} rotation-y={Math.PI / 2} scale={[20, 1, 1]} />
+        <Lightformer intensity={0.8} color="#fff8e8" position={[5, -1, 2]} rotation-y={-Math.PI / 2} scale={[10, 2, 1]} />
+      </Environment>
       <Grains count={count} scrollRef={scrollRef} pointerRef={pointerRef} />
     </Canvas>
   );

@@ -33,3 +33,5 @@ use the editor.
 - All restaurant content (texts, prices, contact, colors, images paths) lives in `src/config.ts`; components only read it — so a new restaurant = new config + `public/images/`.
 - Order/price/opening-hours logic is pure TS in `src/lib/order.ts` with tests in `order.test.ts` — keeps WhatsApp totals verifiable.
 - The hero 3D (`Hero3D.tsx`) is lazy-loaded client-side only after a capability check, with the hero photo as fallback — it must never delay call/WhatsApp/menu.
+- Search/AI data (schema.org Restaurant JSON-LD and the `/llms.txt` route) is generated from config in `src/lib/seo.ts` — never hand-write restaurant facts in head tags.
+- Street View embed key is read only from `VITE_GOOGLE_MAPS_EMBED_KEY` (managed connector key as fallback); without a key the section shows a link card instead of the iframe.

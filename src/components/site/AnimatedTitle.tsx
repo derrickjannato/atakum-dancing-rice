@@ -60,7 +60,7 @@ export function Reveal({ children, className, delay = 0 }: { children: React.Rea
 
 export function SectionEyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+    <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-gold-deep">
       <span className="h-px w-8 bg-primary/60" />
       {children}
     </p>

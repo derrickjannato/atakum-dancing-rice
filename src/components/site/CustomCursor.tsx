@@ -44,7 +44,7 @@ export function CustomCursor() {
         style={{ x: sx, y: sy }}
         animate={{ scale: down ? 0.7 : hover ? 1.8 : 1, opacity: hover ? 0.9 : 0.6 }}
         transition={{ type: "spring", stiffness: 300, damping: 25 }}
-        className="pointer-events-none fixed left-0 top-0 z-[100] -ml-5 -mt-5 h-10 w-10 rounded-full border border-primary mix-blend-difference"
+        className="pointer-events-none fixed left-0 top-0 z-[100] -ml-5 -mt-5 h-10 w-10 rounded-full border border-primary"
       />
     </>
   );

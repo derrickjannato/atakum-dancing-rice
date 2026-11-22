@@ -48,7 +48,7 @@ export function Hero() {
           alt=""
           fetchPriority="high"
           decoding="async"
-          className="h-full w-full object-cover object-center opacity-70 md:object-[70%_50%]"
+          className="h-full w-full object-cover object-[78%_35%] md:object-[70%_50%]"
         />
       </motion.div>
       <div className="bg-hero-vignette absolute inset-0 -z-10" />
@@ -69,7 +69,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.8 }}
-          className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-background/40 px-4 py-2 text-sm backdrop-blur-md"
+          className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-4 py-2 text-sm shadow-card backdrop-blur-md"
         >
           <span className="flex text-primary">
             {Array.from({ length: 5 }).map((_, i) => (

@@ -33,7 +33,7 @@ export function ActionDock() {
           className="pointer-events-auto flex w-full max-w-md items-center gap-2 rounded-full border border-border bg-background/80 p-2 shadow-card backdrop-blur-xl"
           aria-label="Hızlı işlemler"
         >
-          <motion.a whileTap={{ scale: 0.92 }} href={`tel:${config.phone.tel}`} className="flex h-14 flex-1 items-center justify-center gap-2 rounded-full bg-gold font-semibold text-primary-foreground">
+          <motion.a whileTap={{ scale: 0.92 }} href={`tel:${config.phone.tel}`} className="btn-shine relative flex h-14 flex-1 items-center justify-center gap-2 overflow-hidden rounded-full bg-gold font-semibold text-primary-foreground shadow-glow">
             <Phone className="h-5 w-5" /> {config.ui.call}
           </motion.a>
           <motion.a

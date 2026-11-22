@@ -7,10 +7,10 @@ export const actionVariants = cva(
   {
     variants: {
       variant: {
-        gold: "bg-gold text-primary-foreground shadow-glow",
+        gold: "btn-shine bg-gold text-primary-foreground shadow-glow",
         whatsapp: "bg-whatsapp text-whatsapp-foreground",
-        glass: "border border-border bg-foreground/5 text-foreground backdrop-blur-md hover:bg-foreground/10",
-        outline: "border border-primary/40 text-primary hover:bg-primary/10",
+        glass: "border border-border bg-card/70 text-foreground shadow-card backdrop-blur-md hover:bg-card",
+        outline: "border border-primary/40 text-gold-deep hover:bg-primary/10",
         ghost: "text-muted-foreground hover:text-foreground",
       },
       size: {

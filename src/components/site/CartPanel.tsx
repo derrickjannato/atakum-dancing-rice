@@ -19,10 +19,10 @@ export function CartPanel() {
     return (
       <div className="flex flex-col items-center gap-4 py-10 text-center text-muted-foreground">
         <div className="grid h-16 w-16 place-items-center rounded-full border border-border">
-          <ShoppingBag className="h-7 w-7 text-primary" />
+          <ShoppingBag className="h-7 w-7 text-gold-deep" />
         </div>
         <p className="max-w-xs">{ui.emptyCart}</p>
-        <a href="#menu" className="font-semibold text-primary underline-offset-4 hover:underline">
+        <a href="#menu" className="font-semibold text-gold-deep underline-offset-4 hover:underline">
           {ui.seeMenu}
         </a>
       </div>

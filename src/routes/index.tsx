@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { config } from "@/config";
+import { restaurantJsonLd } from "@/lib/seo";
 import { CartProvider } from "@/components/site/cart";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
@@ -9,22 +10,12 @@ import { OrderSection } from "@/components/site/OrderSection";
 import { Gallery } from "@/components/site/Gallery";
 import { Reviews } from "@/components/site/Reviews";
 import { Visit } from "@/components/site/Visit";
+import { StreetView } from "@/components/site/StreetView";
 import { Footer } from "@/components/site/Footer";
 import { ActionDock } from "@/components/site/ActionDock";
 import { CustomCursor } from "@/components/site/CustomCursor";
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Restaurant",
-  name: config.name,
-  description: config.seo.description,
-  servesCuisine: "Türk Mutfağı",
-  telephone: config.phone.tel,
-  address: { "@type": "PostalAddress", streetAddress: config.address.line1, addressLocality: config.address.line2, addressCountry: "TR" },
-  geo: { "@type": "GeoCoordinates", latitude: config.location.lat, longitude: config.location.lng },
-  hasMap: config.location.mapsUrl,
-  aggregateRating: { "@type": "AggregateRating", ratingValue: config.reviews.rating, reviewCount: config.reviews.count },
-};
+const jsonLd = restaurantJsonLd(config);
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -33,13 +24,18 @@ export const Route = createFileRoute("/")({
       { name: "description", content: config.seo.description },
       { property: "og:title", content: config.seo.title },
       { property: "og:description", content: config.seo.description },
-      { property: "og:type", content: "restaurant" },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "/" },
+      { property: "og:site_name", content: config.name },
       { property: "og:locale", content: "tr_TR" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: config.seo.title },
       { name: "twitter:description", content: config.seo.description },
     ],
-    links: [{ rel: "preload", as: "image", href: config.heroImage, fetchPriority: "high" }],
+    links: [
+      { rel: "canonical", href: "/" },
+      { rel: "preload", as: "image", href: config.heroImage, fetchPriority: "high" },
+    ],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
   }),
   component: Index,
@@ -56,6 +52,7 @@ function Index() {
         <OrderSection />
         <Gallery />
         <Reviews />
+        <StreetView />
         <Visit />
       </main>
       <Footer />

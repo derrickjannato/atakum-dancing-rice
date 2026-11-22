@@ -88,7 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:description", content: config.seo.description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#1a1714" },
+      { name: "theme-color", content: config.colors.background },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -112,11 +112,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 // Brand colors from src/config.ts override the defaults in styles.css
 const themeVars = {
-  "--background": config.theme.background,
-  "--foreground": config.theme.foreground,
-  "--primary": config.theme.primary,
-  "--accent": config.theme.accent,
-  "--card": config.theme.card,
+  "--background": config.colors.background,
+  "--surface": config.colors.backgroundAlt,
+  "--foreground": config.colors.foreground,
+  "--muted-foreground": config.colors.muted,
+  "--primary": config.colors.primary,
+  "--accent": config.colors.accent,
+  "--card": config.colors.card,
 } as CSSProperties;
 
 function RootShell({ children }: { children: ReactNode }) {
