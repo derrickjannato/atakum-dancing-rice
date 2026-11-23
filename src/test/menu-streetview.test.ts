@@ -6,8 +6,20 @@ import { cartTotal } from "@/lib/order";
 const priceOf = (name: string) => config.menu.flatMap((c) => c.items).find((i) => i.name === name)?.price;
 
 describe("demo menu", () => {
-  it("has the six requested categories in order", () => {
-    expect(config.menu.map((c) => c.name)).toEqual(["Pilavlar", "Pilav Üstü", "Çorbalar", "Yan Ürünler", "Tatlılar", "İçecekler"]);
+  it("has the requested categories in order, real-photo Yemekler first", () => {
+    expect(config.menu.map((c) => c.name)).toEqual(["Yemekler", "Pilavlar", "Pilav Üstü", "Çorbalar", "Yan Ürünler", "Tatlılar", "İçecekler"]);
+  });
+
+  it("shows the restaurant's own photos in Yemekler", () => {
+    const yemekler = config.menu.find((c) => c.id === "yemekler")!;
+    expect(yemekler.items.length).toBeGreaterThanOrEqual(9);
+    expect(yemekler.items.every((i) => i.photo?.startsWith("/images/"))).toBe(true);
+  });
+
+  it("gives every drink a photo, including ayran, su, Coca-Cola and Fanta", () => {
+    const drinks = config.menu.find((c) => c.id === "icecekler")!.items;
+    for (const name of ["Ayran", "Su", "Coca-Cola", "Fanta"]) expect(drinks.some((d) => d.name === name)).toBe(true);
+    expect(drinks.filter((d) => !d.photo)).toEqual([]);
   });
 
   it("uses the requested sample prices", () => {

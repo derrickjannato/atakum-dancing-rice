@@ -130,19 +130,37 @@ export const config = {
 
   // ── Galerie ───────────────────────────────────────────────────────────────
   gallery: [
-    { src: "/images/kazan.webp", alt: "Bakır kazandan servis edilen sıcak pilav" },
-    { src: "/images/hero.webp", alt: "Bakır kapta tavuklu pilav" },
-    { src: "/images/salon.webp", alt: "Atakum Pilavhanı salonu" },
-    { src: "/images/etli.webp", alt: "Tereyağlı etli pilav" },
-    { src: "/images/nohutlu.webp", alt: "Nohutlu pilav" },
-    { src: "/images/sutlac.webp", alt: "Fırın sütlaç" },
+    // Photos réelles du restaurant (Google Maps)
+    { src: "/images/tavuk-sote-menu.webp", alt: "Tavuk sote, pilav, çorba ve ayran menüsü" },
+    { src: "/images/karisik-tabak.webp", alt: "Tavuk, et ve nohutlu karışık pilav tabağı" },
+    { src: "/images/tavuk-cokertme.webp", alt: "Çıtır patates üstünde tavuk çökertme" },
+    { src: "/images/kremali-tavuk.webp", alt: "Kremalı tavuk ve lavaş" },
+    { src: "/images/soya-soslu-tavuk.webp", alt: "Soya soslu tavuk" },
+    { src: "/images/ton-balikli-bowl.webp", alt: "Ton balıklı bowl" },
+    { src: "/images/izgara-tavuk-menu.webp", alt: "Izgara tavuk göğsü menüsü" },
+    { src: "/images/et-sote.webp", alt: "Et sote ve pilav" },
   ],
-
   heroImage: "/images/hero-light.webp",
 
   // ── Menu ── örnek / À REMPLACER : plats, descriptions et prix d'exemple pour la démo ──
   // Sans « photo », une image de repli élégante s'affiche automatiquement.
   menu: [
+    {
+      // Photos réelles du restaurant — noms et prix à vérifier (À REMPLACER)
+      id: "yemekler",
+      name: "Yemekler",
+      items: [
+        { id: "tavuk-sote-menu", name: "Tavuk Sote Menü", description: "Tavuk sote, tereyağlı pilav, çorba ve ayran bir arada.", price: 220, photo: "/images/tavuk-sote-menu.webp", tag: "Menü" },
+        { id: "tavuk-cokertme", name: "Tavuk Çökertme", description: "Çıtır patates üstünde soslu tavuk, yanında pul biberli yoğurt.", price: 220, photo: "/images/tavuk-cokertme.webp" },
+        { id: "kremali-tavuk", name: "Kremalı Tavuk", description: "Kremalı soslu tavuk, çıtır patates ve kızarmış lavaş.", price: 210, photo: "/images/kremali-tavuk.webp" },
+        { id: "soya-soslu-tavuk", name: "Soya Soslu Tavuk", description: "Wok usulü soya soslu tavuk, mısır ve domates.", price: 200, photo: "/images/soya-soslu-tavuk.webp" },
+        { id: "soslu-tavuk-pilav", name: "Soslu Tavuk Pilav", description: "Mısır ve biberle pişen soslu tavuk, tereyağlı pilav.", price: 190, photo: "/images/soslu-tavuk.webp" },
+        { id: "et-sote", name: "Et Sote", description: "Biberle sotelenmiş dana et, pilav ve salatalık.", price: 260, photo: "/images/et-sote.webp" },
+        { id: "tavuk-izgara", name: "Tavuk Izgara", description: "Izgara tavuk göğsü ve tereyağlı pilav.", price: 210, photo: "/images/tavuk-izgara.webp" },
+        { id: "izgara-tavuk-menu", name: "Izgara Tavuk Menü", description: "Izgara tavuk göğsü, kuskus, patates kızartması ve sarımsaklı ekmek.", price: 240, photo: "/images/izgara-tavuk-menu.webp" },
+        { id: "ton-balikli-bowl", name: "Ton Balıklı Bowl", description: "Pilav, ton balığı, mısır, fasulye, havuç ve turşu.", price: 220, photo: "/images/ton-balikli-bowl.webp" },
+      ],
+    },
     {
       id: "pilavlar",
       name: "Pilavlar",
@@ -159,7 +177,7 @@ export const config = {
         { id: "pilav-ustu-tavuk", name: "Pilav Üstü Tavuk", description: "Bol didiklenmiş haşlanmış tavuk, karabiber.", price: 170, photo: "/images/tavuklu.webp", tag: "En çok sevilen" },
         { id: "pilav-ustu-doner", name: "Pilav Üstü Döner", description: "İnce kesilmiş et döner, tereyağlı pilav yatağında.", price: 190, photo: "/images/doner.webp" },
         { id: "pilav-ustu-nohut-tavuk", name: "Pilav Üstü Nohut Tavuk", description: "İkisi bir arada: bol tavuk, bol nohut.", price: 180, photo: "/images/hero.webp" },
-        { id: "karisik-tabak", name: "Karışık Tabak", description: "Tavuk, döner, nohut ve pilav — doyurucu tabak.", price: 230 },
+        { id: "karisik-tabak", name: "Karışık Tabak", description: "Tavuk, et, nohut, pilav ve salata — doyurucu tabak.", price: 230, photo: "/images/karisik-tabak.webp" },
       ],
     },
     {
@@ -193,13 +211,16 @@ export const config = {
       id: "icecekler",
       name: "İçecekler",
       items: [
-        { id: "ayran", name: "Ayran", description: "Bakır bardakta soğuk, köpüklü ayran.", price: 30, photo: "/images/ayran.webp" },
-        { id: "salgam", name: "Şalgam", description: "Acılı ya da acısız, buz gibi.", price: 35 },
-        { id: "kola", name: "Kola", description: "33 cl kutu.", price: 55 },
-        { id: "limonata", name: "Limonata", description: "Ev yapımı, taze sıkma limonata.", price: 60 },
-        { id: "su", name: "Su", description: "50 cl.", price: 15 },
-        { id: "cay", name: "Çay", description: "İnce belli bardakta demli çay.", price: 20 },
-        { id: "turk-kahvesi", name: "Türk Kahvesi", description: "Lokum eşliğinde, közde pişmiş.", price: 55 },
+        { id: "ayran", name: "Ayran", description: "Soğuk, köpüklü ayran — bardakta ya da kapalı kapta.", price: 30, photo: "/images/ayran-bardak.webp" },
+        { id: "su", name: "Su", description: "50 cl pet şişe.", price: 15, photo: "/images/su.webp" },
+        { id: "coca-cola", name: "Coca-Cola", description: "33 cl kutu, buz gibi.", price: 55, photo: "/images/coca-cola.webp" },
+        { id: "fanta", name: "Fanta", description: "Portakallı gazoz, 33 cl kutu.", price: 55, photo: "/images/fanta.webp" },
+        { id: "sprite", name: "Sprite", description: "Limon aromalı gazoz, 33 cl kutu.", price: 55, photo: "/images/sprite.webp" },
+        { id: "salgam", name: "Şalgam", description: "Acılı ya da acısız, buz gibi.", price: 35, photo: "/images/salgam.webp" },
+        { id: "maden-suyu", name: "Maden Suyu", description: "Doğal mineralli soda, 20 cl şişe.", price: 25, photo: "/images/maden-suyu.webp" },
+        { id: "limonata", name: "Limonata", description: "Ev yapımı, taze nane ve limonla.", price: 60, photo: "/images/limonata.webp" },
+        { id: "cay", name: "Çay", description: "İnce belli bardakta demli çay.", price: 20, photo: "/images/cay.webp" },
+        { id: "turk-kahvesi", name: "Türk Kahvesi", description: "Lokum ve su eşliğinde.", price: 55, photo: "/images/turk-kahvesi.webp" },
       ],
     },
   ] satisfies MenuCategory[],
@@ -234,6 +255,8 @@ export const config = {
     notePlaceholder: "Adres veya not (paket / gel-al)",
     sendOrder: "Siparişi WhatsApp'tan gönder",
     clear: "Temizle",
+    viewPhoto: "Fotoğrafı büyüt",
+    closePhoto: "Kapat",
     galleryTitle: "Galeri",
     gallerySubtitle: "Kazanın başından salona",
     reviewsTitle: "Misafirlerimiz ne diyor?",

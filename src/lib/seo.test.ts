@@ -5,8 +5,8 @@ import { llmsTxt, restaurantJsonLd } from "./seo";
 describe("search & AI data", () => {
   it("exposes every menu category and price in the Restaurant data", () => {
     const ld = restaurantJsonLd(config);
-    expect(ld.hasMenu.hasMenuSection).toHaveLength(6);
-    const sade = ld.hasMenu.hasMenuSection[0]?.hasMenuItem.find((i) => i.name === "Sade Pilav");
+    expect(ld.hasMenu.hasMenuSection).toHaveLength(config.menu.length);
+    const sade = ld.hasMenu.hasMenuSection.find((s) => s.name === "Pilavlar")?.hasMenuItem.find((i) => i.name === "Sade Pilav");
     expect(sade?.offers.price).toBe(90);
     expect(sade?.offers.priceCurrency).toBe("TRY");
   });

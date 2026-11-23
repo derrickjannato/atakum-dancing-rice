@@ -1,9 +1,10 @@
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Check, Minus, Plus } from "lucide-react";
+import { Check, Minus, Plus, Rotate3d } from "lucide-react";
 import { useRef, useState } from "react";
 import { config, type MenuItem } from "@/config";
 import { formatPrice } from "@/lib/order";
 import { useCart } from "./cart";
+import { DishViewer } from "./DishViewer";
 
 export function DishCard({ item, index }: { item: MenuItem; index: number }) {
   const { add, dec, qtyOf } = useCart();
@@ -11,6 +12,7 @@ export function DishCard({ item, index }: { item: MenuItem; index: number }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const [justAdded, setJustAdded] = useState(false);
+  const [viewing, setViewing] = useState(false);
 
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
@@ -39,8 +41,8 @@ export function DishCard({ item, index }: { item: MenuItem; index: number }) {
 
   return (
     <motion.article
-      initial={reduce ? false : { opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={reduce ? false : { opacity: 0, y: 40, rotateX: 18 }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.7, delay: (index % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
       className="[perspective:1000px]"
@@ -55,13 +57,18 @@ export function DishCard({ item, index }: { item: MenuItem; index: number }) {
       >
         <div className="relative aspect-[4/3] overflow-hidden">
           {item.photo ? (
-            <img
-              src={item.photo}
-              alt={item.name}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-premium)] group-hover:scale-110"
-            />
+            <button type="button" onClick={() => setViewing(true)} aria-label={`${item.name} — ${config.ui.viewPhoto}`} className="block h-full w-full cursor-zoom-in">
+              <img
+                src={item.photo}
+                alt={item.name}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-premium)] group-hover:scale-110"
+              />
+              <span aria-hidden="true" className="absolute bottom-3 left-3 grid h-10 w-10 place-items-center rounded-full bg-card/90 text-gold-deep shadow-card backdrop-blur-md" style={{ transform: "translateZ(40px)" }}>
+                <Rotate3d className="h-5 w-5" />
+              </span>
+            </button>
           ) : (
             <div className="bg-dish-fallback flex h-full w-full items-center justify-center transition-transform duration-[1.2s] ease-[var(--ease-premium)] group-hover:scale-110" role="img" aria-label={item.name}>
               <span className="grid h-24 w-24 place-items-center rounded-full border border-primary/50 bg-card/70 shadow-glow backdrop-blur-sm">
@@ -144,6 +151,7 @@ export function DishCard({ item, index }: { item: MenuItem; index: number }) {
           </div>
         </div>
       </motion.div>
+      <AnimatePresence>{viewing && <DishViewer item={item} onClose={() => setViewing(false)} />}</AnimatePresence>
     </motion.article>
   );
 }
