@@ -93,7 +93,7 @@ export function DishViewer({ item, onClose }: { item: MenuItem; onClose: () => v
             <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 mix-blend-soft-light" style={{ background: shine }} />
           </div>
           {/* plaque nom + prix en relief */}
-          <div className="absolute -bottom-6 left-1/2 w-[88%] -translate-x-1/2" style={{ transform: "translateX(-50%) translateZ(70px)" }}>
+          <div className="absolute -bottom-6 left-1/2 w-[88%]" style={{ transform: "translateX(-50%) translateZ(70px)" }}>
             <div className="flex items-center justify-between gap-3 rounded-2xl border border-primary/40 bg-card/95 px-4 py-3 shadow-glow backdrop-blur-md">
               <div className="min-w-0">
                 <p className="truncate font-display text-xl font-semibold leading-tight md:text-2xl">{item.name}</p>

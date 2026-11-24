@@ -97,7 +97,7 @@ export const config = {
 
   // ── Bandeau d'annonce / kampanya ──────────────────────────────────────────
   announcements: [
-    "Bugüne özel: Pilav üstü tavuk + ayran 200 ₺", // À REMPLACER
+    "Bugüne özel: Tavuk sote menü + ayran 220 ₺", // À REMPLACER
     "Her gün taze kazan — sabah 10:30'dan itibaren",
     "WhatsApp'tan sipariş verin, sıcak sıcak hazır olsun",
   ],
@@ -150,6 +150,7 @@ export const config = {
       id: "yemekler",
       name: "Yemekler",
       items: [
+        { id: "karisik-tabak", name: "Karışık Tabak", description: "Tavuk, et, nohut, pilav ve salata — doyurucu tabak.", price: 230, photo: "/images/karisik-tabak.webp", tag: "Şefin önerisi" },
         { id: "tavuk-sote-menu", name: "Tavuk Sote Menü", description: "Tavuk sote, tereyağlı pilav, çorba ve ayran bir arada.", price: 220, photo: "/images/tavuk-sote-menu.webp", tag: "Menü" },
         { id: "tavuk-cokertme", name: "Tavuk Çökertme", description: "Çıtır patates üstünde soslu tavuk, yanında pul biberli yoğurt.", price: 220, photo: "/images/tavuk-cokertme.webp" },
         { id: "kremali-tavuk", name: "Kremalı Tavuk", description: "Kremalı soslu tavuk, çıtır patates ve kızarmış lavaş.", price: 210, photo: "/images/kremali-tavuk.webp" },
@@ -162,40 +163,23 @@ export const config = {
       ],
     },
     {
-      id: "pilavlar",
-      name: "Pilavlar",
-      items: [
-        { id: "sade-pilav", name: "Sade Pilav", description: "Tereyağında kavrulmuş, tane tane pirinç pilavı.", price: 90, photo: "/images/kazan.webp" },
-        { id: "nohutlu-pilav", name: "Nohutlu Pilav", description: "Ev usulü haşlanmış nohut ile tereyağlı pilav.", price: 120, photo: "/images/nohutlu.webp" },
-        { id: "etli-pilav", name: "Etli Pilav", description: "Saatlerce pişmiş yumuşak dana kuşbaşı ve pilav.", price: 200, photo: "/images/etli.webp", tag: "Şefin önerisi" },
-      ],
-    },
-    {
-      id: "pilav-ustu",
-      name: "Pilav Üstü",
-      items: [
-        { id: "pilav-ustu-tavuk", name: "Pilav Üstü Tavuk", description: "Bol didiklenmiş haşlanmış tavuk, karabiber.", price: 170, photo: "/images/tavuklu.webp", tag: "En çok sevilen" },
-        { id: "pilav-ustu-doner", name: "Pilav Üstü Döner", description: "İnce kesilmiş et döner, tereyağlı pilav yatağında.", price: 190, photo: "/images/doner.webp" },
-        { id: "pilav-ustu-nohut-tavuk", name: "Pilav Üstü Nohut Tavuk", description: "İkisi bir arada: bol tavuk, bol nohut.", price: 180, photo: "/images/hero.webp" },
-        { id: "karisik-tabak", name: "Karışık Tabak", description: "Tavuk, et, nohut, pilav ve salata — doyurucu tabak.", price: 230, photo: "/images/karisik-tabak.webp" },
-      ],
-    },
-    {
       id: "corbalar",
       name: "Çorbalar",
       items: [
         { id: "mercimek", name: "Mercimek Çorbası", description: "Kırmızı mercimek, tereyağlı pul biber, limon.", price: 70, photo: "/images/mercimek.webp" },
-        { id: "ezogelin", name: "Ezogelin Çorbası", description: "Bulgur, mercimek ve nane ile geleneksel tarif.", price: 75 },
+        { id: "ezogelin", name: "Ezogelin Çorbası", description: "Bulgur, mercimek ve nane ile geleneksel tarif.", price: 75, photo: "/images/ezogelin.webp" },
+        { id: "yayla", name: "Yayla Çorbası", description: "Yoğurt, pirinç ve tereyağında kızdırılmış nane.", price: 70, photo: "/images/yayla.webp" },
+        { id: "tavuk-suyu", name: "Tavuk Suyu Çorbası", description: "Didiklenmiş tavuk, şehriye, limon ve karabiber.", price: 75, photo: "/images/tavuk-suyu.webp" },
       ],
     },
     {
       id: "yan-urunler",
       name: "Yan Ürünler",
       items: [
-        { id: "cacik", name: "Cacık", description: "Süzme yoğurt, salatalık, nane ve zeytinyağı.", price: 50 },
-        { id: "kozlenmis-biber", name: "Közlenmiş Biber", description: "Odun ateşinde közlenmiş sivri biber.", price: 45 },
-        { id: "tursu", name: "Turşu", description: "Ev yapımı karışık turşu.", price: 35 },
-        { id: "mevsim-salata", name: "Mevsim Salata", description: "Taze yeşillik, domates, salatalık, nar ekşisi.", price: 70 },
+        { id: "cacik", name: "Cacık", description: "Süzme yoğurt, salatalık, nane ve zeytinyağı.", price: 50, photo: "/images/cacik.webp" },
+        { id: "kozlenmis-biber", name: "Közlenmiş Biber", description: "Odun ateşinde közlenmiş sivri biber.", price: 45, photo: "/images/kozbiber.webp" },
+        { id: "tursu", name: "Turşu", description: "Ev yapımı karışık turşu.", price: 35, photo: "/images/tursu.webp" },
+        { id: "mevsim-salata", name: "Mevsim Salata", description: "Taze yeşillik, domates, salatalık, nar ekşisi.", price: 70, photo: "/images/salata.webp" },
       ],
     },
     {
@@ -203,7 +187,7 @@ export const config = {
       name: "Tatlılar",
       items: [
         { id: "sutlac", name: "Sütlaç", description: "Toprak kapta fırın sütlaç ve tarçın.", price: 90, photo: "/images/sutlac.webp" },
-        { id: "kazandibi", name: "Kazandibi", description: "Karamelize tabanlı, ipeksi sütlü tatlı.", price: 95 },
+        { id: "kazandibi", name: "Kazandibi", description: "Karamelize tabanlı, ipeksi sütlü tatlı.", price: 95, photo: "/images/kazandibi.webp" },
         { id: "kunefe", name: "Künefe", description: "Sıcak servis, uzayan peynir ve Antep fıstığı.", price: 140, photo: "/images/kunefe.webp", tag: "Sıcak" },
       ],
     },

@@ -6,8 +6,8 @@ describe("search & AI data", () => {
   it("exposes every menu category and price in the Restaurant data", () => {
     const ld = restaurantJsonLd(config);
     expect(ld.hasMenu.hasMenuSection).toHaveLength(config.menu.length);
-    const sade = ld.hasMenu.hasMenuSection.find((s) => s.name === "Pilavlar")?.hasMenuItem.find((i) => i.name === "Sade Pilav");
-    expect(sade?.offers.price).toBe(90);
+    const sade = ld.hasMenu.hasMenuSection.find((s) => s.name === "Çorbalar")?.hasMenuItem.find((i) => i.name === "Mercimek Çorbası");
+    expect(sade?.offers.price).toBe(70);
     expect(sade?.offers.priceCurrency).toBe("TRY");
   });
 
@@ -23,7 +23,7 @@ describe("search & AI data", () => {
   it("writes the menu with prices into llms.txt", () => {
     const txt = llmsTxt(config);
     expect(txt).toContain("# Atakum Pilavhanı");
-    expect(txt).toContain("- Sade Pilav — 90 ₺");
+    expect(txt).toContain("- Mercimek Çorbası — 70 ₺");
     expect(txt).toContain("- Künefe — 140 ₺");
   });
 });
