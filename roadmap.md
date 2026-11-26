@@ -1,6 +1,12 @@
 # Roadmap
 
-- [x] Yemekler category with the restaurant's real photos + 3D photo viewer
-- [x] Photo for every drink (ayran, su, Coca-Cola, Fanta, …)
-- [x] Remove Pilavlar and Pilav Üstü categories (keep Karışık Tabak photo in Yemekler)
-- [x] Photo on every Çorba, Tatlı and Yan Ürün — no empty card
+Ordering + loyalty app added on top of the existing site (user: keep site, white-gold colors, SMS code login).
+
+- [ ] Database: all tables, access rules, atomic loyalty/order functions, demo menu seeded
+- [ ] Customer login by phone + SMS code (needs SMS provider set up by user)
+- [ ] Staff/owner login and roles (cashier, owner)
+- [ ] Customer: menu from database, promo carousel, cart, 3 order methods (masa / gel-al / paket), addresses, order status
+- [ ] Loyalty wallet: balance, progress, history, counter claim "Kasadayım, Puan Talep Et", rewards
+- [ ] Cashier dashboard: live orders, status actions, point requests, reward verification, sound
+- [ ] Owner panel: overview, menu, promotions, customers, loyalty settings
+- [ ] Tests for loyalty/order rules; update AGENTS.md + memory
